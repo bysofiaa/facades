@@ -183,7 +183,9 @@ footer a{text-decoration:none;font-weight:700;color:#fff}
   .hero p{font-size:16px;margin-bottom:22px}
   .city{margin-bottom:14px}
   .btns .btn{flex:1 1 100%;justify-content:center}
-  .btns .btn:not(.solid){display:none}
+  .btns{gap:10px}
+  .btns .btn:not(.solid){order:-1;background:var(--brick);border-color:var(--brick);color:#fff}
+  .btns .btn.solid{background:transparent;border-color:rgba(255,255,255,.7)}
   .vis{min-height:0;max-width:340px;margin:0 auto;width:100%}
   .vis img{max-height:260px}
   #roller{animation:none}
