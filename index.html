@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Майстри фасадів</title>
+<meta name="claude:search" content="Простий сайт-візитка невеликої бригади майстрів, які штукатурять і фарбують будинки: червоний банер з малюнком будинку, галерея фото виконаних робіт, логотипи партнерів і телефон. Схоже на односторінкове портфоліо.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf8,#141210);--ink:light-dark(#1b1916,#f2eee8);--mute:light-dark(#625c54,#b3aca2);
+--brick:#b23a1e;--brick2:light-dark(#8f2c14,#7a2410);--con:light-dark(#ebe7e1,#221f1c);--line:light-dark(#d9d3ca,#37322d);
+--blue:light-dark(#1d4ed8,#7aa2ff);--card:light-dark(#fff,#1c1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 32px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--brick);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px Unbounded,sans-serif;text-decoration:none}
+.brand img{height:36px;width:auto}
+.mark{width:34px;height:34px;flex:none}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600}
+nav a:hover{background:rgba(255,255,255,.14)}
+@media(max-width:720px){nav a:not(.call){display:none}}
+.call{background:#fff;color:var(--brick)!important}
+
+/* hero */
+.hero{background:var(--brick);color:#fff;padding:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;min-height:min(78vh,640px)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:36px}}
+.hero h1{font-size:clamp(34px,5.4vw,58px);margin-bottom:18px}
+.hero p{font-size:18px;max-width:46ch;opacity:.92;margin:0 0 28px}
+.hero .city{display:inline-block;background:rgba(0,0,0,.18);padding:6px 12px;border-radius:999px;font-weight:600;margin-bottom:18px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 28px}.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:7px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid #fff}
+.btn.solid{background:#fff;color:var(--brick)}
+.art{align-self:end;width:100%;height:auto;display:block}
+
+/* services */
+.svc{background:var(--con)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.svc-grid div{background:var(--con);padding:26px}
+.svc-grid h3{font-size:18px;margin-bottom:8px}
+.svc-grid p{margin:0;color:var(--mute)}
+.svc-grid b{display:block;font:800 28px Unbounded;color:var(--brick);margin-bottom:14px}
+
+/* works */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.work{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;text-align:left;padding:0;color:inherit}
+.work .ph{aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--con)}
+.work img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.work:hover img{transform:scale(1.04)}
+.work .n{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 9px;border-radius:999px}
+.work .tx{padding:16px 18px 20px}
+.work h3{font-size:17px;margin-bottom:6px}
+.work .meta{color:var(--mute);font-size:14px}
+.work .tag{color:var(--brick);font-weight:700}
+.sample{font-size:13px;color:var(--mute);margin-top:18px}
+
+/* partners */
+.partners{background:var(--con)}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.logo{background:var(--card);border:1px solid var(--line);border-radius:14px;height:110px;display:grid;place-items:center;padding:18px;text-decoration:none;text-align:center}
+.logo img{max-height:64px;max-width:100%;object-fit:contain}
+.logo span{font:600 15px Unbounded;color:var(--mute)}
+
+/* contacts */
+.contacts{background:var(--ink);color:var(--bg)}
+.contacts .lead{color:inherit;opacity:.75}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.phone{display:block;text-decoration:none;border:2px solid currentColor;border-radius:14px;padding:20px 22px}
+.phone small{display:block;opacity:.7;font-size:14px}
+.phone strong{font:800 clamp(20px,2.4vw,26px) Unbounded;letter-spacing:.01em}
+.phone:hover{background:var(--brick);border-color:var(--brick);color:#fff}
+.more{margin-top:28px;display:flex;gap:10px 28px;flex-wrap:wrap;opacity:.9}
+.more a{font-weight:700}
+footer{background:var(--ink);color:var(--bg);opacity:.96;border-top:1px solid rgba(127,127,127,.3);padding:22px 0;font-size:14px}
+
+/* lightbox */
+dialog{border:0;padding:0;background:rgba(10,9,8,.94);color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.lb{display:flex;flex-direction:column;height:100%}
+.lb-top{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.lb-top h3{font-size:17px;flex:1}
+.lb-top button,.lb-nav button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px}
+.track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:8px}
+.slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lb-nav{display:flex;justify-content:center;gap:14px;padding:12px 16px 18px;align-items:center}
+.lb-nav span{min-width:70px;text-align:center;opacity:.8}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.work img{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top" id="brand"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#fff"/><path d="M7 26V14l10-7 10 7v12h-6v-7h-8v7z" fill="#b23a1e"/></svg><span id="bname"></span></a>
+  <nav><a href="#works">Роботи</a><a href="#partners">Партнери</a><a href="#contacts" class="call">Контакти</a></nav>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="city" id="city">Київ і область</span>
+    <h1 id="tagline"></h1>
+    <p id="about"></p>
+    <div class="chips" id="services"></div>
+    <div class="btns"><a class="btn solid" href="#works">Наші роботи</a><a class="btn" href="#contacts" id="heroCall">Зателефонувати</a></div>
+  </div>
+  <svg class="art" viewBox="0 0 600 470" role="img" aria-label="Будинок з риштуванням">
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+      <path d="M400 470 460 190M470 470 520 190M410 425h55M420 375h56M431 325h56M441 275h57M452 225h57"/>
+    </g>
+    <g transform="translate(470 110) rotate(20)">
+      <rect x="0" y="0" width="90" height="34" rx="10" fill="#fff"/>
+      <path d="M90 17h18v44H45v40" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="37" y="100" width="16" height="46" rx="5" fill="#fff"/>
+    </g>
+    <path d="M330 268c0 40 20 60 20 110" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".5"/>
+    <g>
+      <path d="M60 470V250l150-110 150 110v220z" fill="#fff" opacity=".1"/>
+      <path d="M60 470V250l150-110 150 110v220" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M40 262 210 138l170 124" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#fff"><rect x="100" y="300" width="56" height="56" rx="3"/><rect x="262" y="300" width="56" height="56" rx="3"/><rect x="185" y="380" width="50" height="90" rx="3"/><circle cx="210" cy="230" r="22"/></g>
+      <g fill="#b23a1e"><rect x="126" y="300" width="4" height="56"/><rect x="100" y="326" width="56" height="4"/><rect x="288" y="300" width="4" height="56"/><rect x="262" y="326" width="56" height="4"/><circle cx="210" cy="230" r="12"/></g>
+      <g stroke="#fff" stroke-width="2" opacity=".4"><path d="M60 290h300M60 330h300M60 370h300M60 410h300M60 450h300"/></g>
+    </g>
+    <path d="M0 469h600" stroke="#fff" stroke-width="3"/>
+  </svg>
+</div></section>
+
+<section id="works"><div class="wrap">
+  <h2>Наші роботи</h2>
+  <p class="lead">Натисніть на будинок, щоб побачити всі фото.</p>
+  <div class="filters" id="filters" role="group" aria-label="Фільтр робіт"></div>
+  <div class="grid" id="grid"></div>
+  <p class="sample" id="sampleNote" hidden>Поки що тут малюнки-заготовки: справжні фото з'являться, щойно їх додадуть.</p>
+</div></section>
+
+<section class="partners" id="partners"><div class="wrap">
+  <h2>З ким ми співпрацюємо</h2>
+  <p class="lead">Магазини і фірми, з якими ми працюємо.</p>
+  <div class="logos" id="logos"></div>
+</div></section>
+
+<section class="contacts" id="contacts"><div class="wrap">
+  <h2>Телефонуйте</h2>
+  <p class="lead">Дзвоніть, приїдемо, подивимось і скажемо ціну.</p>
+  <div class="cgrid" id="phones"></div>
+  <div class="more" id="more"></div>
+</div></section>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<dialog id="lb" aria-label="Фото об'єкта"><div class="lb">
+  <div class="lb-top"><h3 id="lbTitle"></h3><button id="lbClose" aria-label="Закрити">✕</button></div>
+  <div class="track" id="track"></div>
+  <div class="lb-nav"><button id="prev" aria-label="Попереднє фото">‹</button><span id="count"></span><button id="next" aria-label="Наступне фото">›</button></div>
+</div></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{u=String(u||'').trim();return /^(https:\/\/|images\/|\.\/images\/|\/_blob\/)/.test(u)&&!/["'<>\s]/.test(u)?u:''};
+const tel=n=>String(n).replace(/[^\d+]/g,'');
+
+// Placeholder illustration for works without photos
+const pal=[['#d9e4ef','#e8c27a','#6b5e52'],['#f1e4d3','#9fb8a0','#8a7a6a'],['#e2e8de','#d98c6a','#5b6b55'],['#ece3f0','#c9d6e8','#6d6272'],['#f6e6d8','#f0e2c4','#7c6c5d'],['#dfe9f2','#b7a0c9','#6b5e52']];
+function ph(w,i,k){
+  const [sky,main,gr]=pal[(i+k)%pal.length],c=w.category||'';
+  let b;
+  if(/Комерц/.test(c))b=`<rect x="60" y="130" width="280" height="130" fill="${main}"/><rect x="60" y="120" width="280" height="14" fill="${gr}"/>${[0,1,2,3].map(j=>`<rect x="${80+j*64}" y="170" width="44" height="60" fill="${sky}" opacity=".9"/>`).join('')}`;
+  else if(/Ремонт/.test(c))b=`<rect x="70" y="60" width="260" height="200" fill="${sky}" stroke="${gr}" stroke-width="4"/><rect x="70" y="200" width="260" height="60" fill="${main}" opacity=".85"/><rect x="200" y="90" width="90" height="70" fill="#fff" stroke="${gr}" stroke-width="4"/><rect x="100" y="150" width="70" height="50" fill="${gr}"/>`;
+  else if(/Покрів/.test(c))b=`<path d="M60 260V170l140-90 140 90v90z" fill="${gr}" opacity=".35"/><path d="M40 180 200 70l160 110" fill="none" stroke="${main}" stroke-width="22" stroke-linejoin="round"/>${[0,1,2].map(j=>`<path d="M${90+j*45} ${150-j*30}l160 0" stroke="#fff" stroke-width="3" opacity=".6"/>`).join('')}`;
+  else b=`<path d="M80 260V160l120-80 120 80v100z" fill="${main}"/><path d="M60 170 200 70l140 100" fill="none" stroke="${gr}" stroke-width="12" stroke-linejoin="round"/><rect x="112" y="180" width="40" height="40" fill="${sky}"/><rect x="248" y="180" width="40" height="40" fill="${sky}"/><rect x="180" y="200" width="40" height="60" fill="${gr}"/>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="${sky}"/><circle cx="330" cy="60" r="${22+k*6}" fill="#fff" opacity=".7"/>${b}<rect y="260" width="400" height="40" fill="${gr}"/></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+const photos=(w,i)=>{const p=(w.photos||[]).map(x=>safeUrl(typeof x==='string'?x:x?.image)).filter(Boolean);return p.length?p:[ph(w,i,0),ph(w,i,1),ph(w,i,2)]};
+
+let D,filter='Усі';
+function render(){
+  const c=D.company||{},k=D.contacts||{};
+  document.title=(c.name||'Будівельна компанія')+(c.tagline?' — '+c.tagline:'');
+  $('bname').textContent=c.name||'';
+  const lg=safeUrl(c.logo);
+  if(lg){$('brand').innerHTML=`<img src="${esc(lg)}" alt="${esc(c.name)}">`}
+  $('tagline').textContent=c.tagline||'';
+  $('about').textContent=c.about||'';
+  $('city').textContent=c.city||'';$('city').hidden=!c.city;
+  const p0=(k.phones||[])[0];if(p0)$('heroCall').href='tel:'+tel(p0.number);
+
+  $('services').innerHTML=(D.services||[]).map(s=>`<span>${esc(s.title)}</span>`).join('');
+
+  const works=D.works||[],cats=['Усі',...new Set(works.map(w=>w.category).filter(Boolean))];
+  $('filters').innerHTML=cats.length>2?cats.map(x=>`<button aria-pressed="${x===filter}" data-c="${esc(x)}">${esc(x)}</button>`).join(''):'';
+  $('grid').innerHTML=works.map((w,i)=>{
+    if(filter!=='Усі'&&w.category!==filter)return'';
+    const p=photos(w,i);
+    return `<button class="work" data-i="${i}"><div class="ph"><img loading="lazy" src="${esc(p[0])}" alt="${esc(w.title)}"><span class="n">${p.length} фото</span></div><div class="tx"><h3>${esc(w.title)}</h3><div class="meta"><span class="tag">${esc(w.category)}</span>${w.place?' · '+esc(w.place):''}${w.year?' · '+esc(w.year):''}</div>${w.text?`<div class="meta">${esc(w.text)}</div>`:''}</div></button>`}).join('');
+  $('sampleNote').hidden=!works.some(w=>!(w.photos||[]).length);
+
+  $('logos').innerHTML=(D.partners||[]).map(p=>{
+    const l=safeUrl(p.logo),href=/^https:\/\//.test(p.link||'')?p.link:'';
+    const inner=l?`<img loading="lazy" src="${esc(l)}" alt="${esc(p.name)}">`:`<span>${esc(p.name)}</span>`;
+    return href?`<a class="logo" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(p.name)}">${inner}</a>`:`<div class="logo" title="${esc(p.name)}">${inner}</div>`}).join('');
+
+  $('phones').innerHTML=(k.phones||[]).map(p=>`<a class="phone" href="tel:${esc(tel(p.number))}"><small>${esc(p.label)}</small><strong>${esc(p.number)}</strong></a>`).join('');
+  const m=[];
+  if(k.address)m.push(`<span>${esc(k.address)}</span>`);
+  if(k.email)m.push(`<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>`);
+  for(const [n,u] of [['Telegram',k.telegram],['Viber',k.viber],['Instagram',k.instagram]])if(/^https:\/\//.test(u||''))m.push(`<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`);
+  $('more').innerHTML=m.join('');
+  $('foot').textContent='© '+new Date().getFullYear()+' '+(c.name||'');
+}
+
+// Lightbox
+const lb=$('lb');let cur=0,tot=0;
+function open(i){
+  const w=D.works[i],p=photos(w,i);tot=p.length;cur=0;
+  $('lbTitle').textContent=[w.title,w.place].filter(Boolean).join(' · ');
+  $('track').innerHTML=p.map(s=>`<div class="slide"><img src="${esc(s)}" alt="${esc(w.title)}"></div>`).join('');
+  $('count').textContent='1 / '+tot;
+  lb.showModal();$('track').scrollLeft=0;
+}
+const go=d=>{cur=Math.max(0,Math.min(tot-1,cur+d));$('track').children[cur]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})};
+$('track').addEventListener('scroll',()=>{const t=$('track');cur=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));$('count').textContent=(cur+1)+' / '+tot},{passive:true});
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('lbClose').onclick=()=>lb.close();
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+lb.addEventListener('click',e=>{if(e.target.classList.contains('slide'))lb.close()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.work');if(b)open(+b.dataset.i)});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filter=b.dataset.c;render()}});
+
+fetch('content.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{$('about').textContent='Не вдалося завантажити вміст сайту. Оновіть сторінку.'});
+}
+</script>
+</body>
+</html>

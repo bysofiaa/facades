@@ -1,0 +1,62 @@
+# Панель редагування для Pages CMS (https://pagescms.org)
+media:
+  input: images
+  output: images
+content:
+  - name: site
+    label: Вміст сайту
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - name: company
+        label: Компанія
+        type: object
+        fields:
+          - { name: name, label: Назва компанії, type: string }
+          - { name: tagline, label: Головний заголовок, type: string }
+          - { name: about, label: Коротко про компанію, type: text }
+          - { name: city, label: Місто / регіон, type: string }
+          - { name: logo, label: Логотип (необовʼязково), type: image }
+      - name: contacts
+        label: Контакти
+        type: object
+        fields:
+          - name: phones
+            label: Телефони
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Підпис (напр. Керівник), type: string }
+              - { name: number, label: Номер, type: string }
+          - { name: email, label: Пошта, type: string }
+          - { name: address, label: Адреса, type: string }
+          - { name: telegram, label: Посилання на Telegram, type: string }
+          - { name: viber, label: Посилання на Viber, type: string }
+          - { name: instagram, label: Посилання на Instagram, type: string }
+      - name: services
+        label: Послуги
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Назва, type: string }
+          - { name: text, label: Опис, type: string }
+      - name: works
+        label: Роботи (обʼєкти)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Назва обʼєкта, type: string }
+          - { name: place, label: Де, type: string }
+          - { name: year, label: Рік, type: string }
+          - { name: category, label: Категорія (Будинки, Ремонт…), type: string }
+          - { name: text, label: Короткий опис, type: string }
+          - { name: photos, label: Фото, type: image, list: true }
+      - name: partners
+        label: Партнери
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Назва партнера, type: string }
+          - { name: logo, label: Логотип, type: image }
+          - { name: link, label: Сайт партнера (https://…), type: string }
