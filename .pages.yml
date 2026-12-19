@@ -18,6 +18,7 @@ content:
           - { name: about, label: Коротко про компанію, type: text }
           - { name: city, label: Місто / регіон, type: string }
           - { name: logo, label: Логотип (необовʼязково), type: image }
+          - { name: hero, label: Велике фото зверху (необовʼязково), type: image }
       - name: contacts
         label: Контакти
         type: object
@@ -34,13 +35,72 @@ content:
           - { name: telegram, label: Посилання на Telegram, type: string }
           - { name: viber, label: Посилання на Viber, type: string }
           - { name: instagram, label: Посилання на Instagram, type: string }
+      - name: stats
+        label: Цифри зверху (напр. 4 майстри)
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Цифра (велика), type: string }
+          - { name: label, label: Підпис, type: string }
+      - name: texts
+        label: Заголовки розділів
+        type: object
+        fields:
+          - { name: services_title, label: Послуги — заголовок, type: string }
+          - { name: services_lead, label: Послуги — опис, type: text }
+          - { name: works_title, label: Роботи — заголовок, type: string }
+          - { name: works_lead, label: Роботи — опис, type: text }
+          - { name: steps_title, label: Як працюємо — заголовок, type: string }
+          - { name: why_title, label: Чому ми — заголовок, type: string }
+          - { name: partners_title, label: Партнери — заголовок, type: string }
+          - { name: partners_lead, label: Партнери — опис, type: text }
+          - { name: faq_title, label: Питання — заголовок, type: string }
+          - { name: contacts_title, label: Контакти — заголовок, type: string }
+          - { name: contacts_lead, label: Контакти — опис, type: text }
       - name: services
-        label: Послуги
+        label: Послуги (що ми робимо)
         type: object
         list: true
         fields:
           - { name: title, label: Назва, type: string }
-          - { name: text, label: Опис, type: string }
+          - name: icon
+            label: Значок
+            type: select
+            options:
+              values:
+                - { value: trowel, label: Кельма (штукатурка) }
+                - { value: roller, label: Валик (фарбування) }
+                - { value: layers, label: Шари (утеплення) }
+                - { value: texture, label: Візерунок (декор) }
+                - { value: room, label: Кімната (ремонт) }
+                - { value: window, label: Вікно (відкоси) }
+                - { value: house, label: Будинок }
+                - { value: brush, label: Пензлик }
+                - { value: ruler, label: Лінійка (замір) }
+                - { value: tile, label: Плитка }
+          - { name: text, label: Опис, type: text }
+          - { name: items, label: Що входить (по одному пункту), type: string, list: true }
+      - name: steps
+        label: Як ми працюємо (кроки)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Крок, type: string }
+          - { name: text, label: Опис, type: text }
+      - name: advantages
+        label: Чому обирають нас
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Перевага, type: string }
+          - { name: text, label: Опис, type: text }
+      - name: faq
+        label: Часті питання
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Питання, type: string }
+          - { name: a, label: Відповідь, type: text }
       - name: works
         label: Роботи (обʼєкти)
         type: object

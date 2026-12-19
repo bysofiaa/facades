@@ -4,97 +4,177 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Майстри фасадів</title>
-<meta name="claude:search" content="Простий сайт-візитка невеликої бригади майстрів, які штукатурять і фарбують будинки: червоний банер з малюнком будинку, галерея фото виконаних робіт, логотипи партнерів і телефон. Схоже на односторінкове портфоліо.">
+<meta name="claude:search" content="Сучасний односторінковий сайт невеликої бригади, яка штукатурить, утеплює і фарбує будинки. Темний банер з великим малюнком фасаду в риштуванні, послуги зі значками, кроки роботи, переваги, галерея обʼєктів, логотипи партнерів, часті питання і великий телефон. Схоже на сайт-візитку або портфоліо ремонтної бригади.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fbfaf8,#141210);--ink:light-dark(#1b1916,#f2eee8);--mute:light-dark(#625c54,#b3aca2);
---brick:#b23a1e;--brick2:light-dark(#8f2c14,#7a2410);--con:light-dark(#ebe7e1,#221f1c);--line:light-dark(#d9d3ca,#37322d);
---blue:light-dark(#1d4ed8,#7aa2ff);--card:light-dark(#fff,#1c1a17)}
+--bg:light-dark(#ffffff,#121110);--ink:light-dark(#171512,#f3efe9);--mute:light-dark(#5f5850,#b2aaa0);
+--sand:light-dark(#f3eee7,#1c1a17);--line:light-dark(#e3dcd2,#332f2a);--card:light-dark(#fff,#1a1815);
+--brick:#d2421f;--brickD:#a8321a;--dark:#161412;--dark2:#211e1a;--paint:#f0d9b5;--blue:light-dark(#1d4ed8,#8fb0ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;margin:0}
-h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:12px}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.6vw,52px);margin-bottom:14px}
+h3{font-size:19px}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-section{padding:clamp(56px,8vw,96px) 0}
-.lead{color:var(--mute);max-width:62ch;margin:0 0 32px}
-button{font:inherit;cursor:pointer}
+img{max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+section{padding:clamp(64px,9vw,120px) 0}
+.lead{color:var(--mute);font-size:18px;max-width:58ch;margin:0}
+.head{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.head h2{margin:0;max-width:16ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid currentColor;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn svg{width:20px;height:20px}
 
 /* header */
-header{position:sticky;top:0;z-index:20;background:var(--brick);color:#fff}
-header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;font:800 18px Unbounded,sans-serif;text-decoration:none}
-.brand img{height:36px;width:auto}
-.mark{width:34px;height:34px;flex:none}
-nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600}
-nav a:hover{background:rgba(255,255,255,.14)}
-@media(max-width:720px){nav a:not(.call){display:none}}
-.call{background:#fff;color:var(--brick)!important}
+header{position:fixed;inset:0 0 auto;z-index:30;color:#fff;transition:background .3s,box-shadow .3s}
+header.on{background:rgba(22,20,18,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px Unbounded,sans-serif;text-decoration:none}
+.brand img{height:38px;width:auto}
+.mark{width:36px;height:36px;flex:none}
+nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+nav a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700;font-size:15px}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav .call{background:var(--brick);margin-left:8px}
+nav .call:hover{background:var(--brickD)}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.12)}
+.burger svg{width:22px;height:22px}
+@media(max-width:900px){
+  .burger{display:grid;place-items:center}
+  nav{position:absolute;top:72px;left:12px;right:12px;flex-direction:column;align-items:stretch;background:var(--dark2);border-radius:20px;padding:10px;gap:2px;box-shadow:0 20px 50px rgba(0,0,0,.4);display:none}
+  nav.open{display:flex}
+  nav a{padding:14px 16px;font-size:17px}
+  nav .call{margin:6px 0 0;text-align:center}
+}
 
 /* hero */
-.hero{background:var(--brick);color:#fff;padding:0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;min-height:min(78vh,640px)}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:36px}}
-.hero h1{font-size:clamp(34px,5.4vw,58px);margin-bottom:18px}
-.hero p{font-size:18px;max-width:46ch;opacity:.92;margin:0 0 28px}
-.hero .city{display:inline-block;background:rgba(0,0,0,.18);padding:6px 12px;border-radius:999px;font-weight:600;margin-bottom:18px;font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 28px}.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:7px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.hero{background:var(--dark);color:#fff;padding:0;position:relative;overflow:hidden;color-scheme:dark}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(100svh,820px);padding-top:96px;padding-bottom:40px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:104px}}
+.city{display:inline-flex;align-items:center;gap:8px;color:var(--paint);font-weight:700;font-size:15px;margin-bottom:20px}
+.city::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--brick);box-shadow:0 0 0 5px rgba(210,66,31,.25)}
+.hero h1{font-size:clamp(38px,6.4vw,78px);font-weight:800;margin-bottom:22px;line-height:1}
+.hero p{font-size:clamp(17px,1.6vw,19px);max-width:44ch;color:#d9d2c8;margin:0 0 32px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid #fff}
-.btn.solid{background:#fff;color:var(--brick)}
-.art{align-self:end;width:100%;height:auto;display:block}
+.vis{position:relative;align-self:stretch;display:flex;align-items:end;min-height:300px}
+.vis svg,.vis img{width:100%;height:auto;display:block}
+.vis img{height:100%;max-height:640px;object-fit:cover;border-radius:28px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.12)}
+.stats div{background:var(--dark);padding:26px max(16px,4vw) 30px}
+.stats b{display:block;font:800 clamp(32px,4vw,48px)/1 Unbounded,sans-serif;color:var(--brick);margin-bottom:8px}
+.stats span{color:#cfc7bc;font-weight:500}
+.stats:empty{display:none}
 
 /* services */
-.svc{background:var(--con)}
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden}
-.svc-grid div{background:var(--con);padding:26px}
-.svc-grid h3{font-size:18px;margin-bottom:8px}
-.svc-grid p{margin:0;color:var(--mute)}
-.svc-grid b{display:block;font:800 28px Unbounded;color:var(--brick);margin-bottom:14px}
+.svc{background:var(--bg)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.s{background:var(--sand);border-radius:26px;padding:30px 28px 28px;display:flex;flex-direction:column;gap:12px;transition:transform .3s,background .3s,color .3s}
+.s:hover{transform:translateY(-4px);background:var(--brick);color:#fff}
+.s:hover p,.s:hover li{color:#fff}
+.s:hover .ic{background:#fff;color:var(--brick)}
+.ic{width:62px;height:62px;border-radius:18px;background:var(--brick);color:#fff;display:grid;place-items:center;margin-bottom:8px;transition:background .3s,color .3s}
+.ic svg{width:32px;height:32px}
+.s p{margin:0;color:var(--mute)}
+.s ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.s li{display:flex;gap:10px;align-items:baseline;font-weight:600}
+.s li::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;background:currentColor;opacity:.5;transform:translateY(-2px)}
+
+/* steps */
+.steps{background:var(--dark);color:#fff;color-scheme:dark}
+.steps h2{margin-bottom:clamp(32px,5vw,56px)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;counter-reset:s}
+.st div{position:relative;padding:28px 26px 30px;border-radius:26px;background:var(--dark2);counter-increment:s}
+.st div::before{content:counter(s);display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--brick);font:800 22px Unbounded,sans-serif;margin-bottom:22px}
+.st div:not(:last-child)::after{content:"";position:absolute;top:55px;left:92px;right:-18px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 8px,transparent 8px 16px)}
+.st h3{margin-bottom:8px}
+.st p{margin:0;color:#cfc7bc}
+@media(max-width:700px){.st div::after{display:none}}
+
+/* why */
+.why .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
+.why h2{position:sticky;top:110px}
+@media(max-width:860px){.why h2{position:static}}
+.adv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 32px}
+.adv div{border-top:2px solid var(--line);padding:24px 0 30px}
+.adv h3{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.adv h3::before{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--brick) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat}
+.adv p{margin:0;color:var(--mute)}
 
 /* works */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.works{background:var(--sand)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:-24px 0 28px}
+.filters:empty{display:none}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;font-weight:700}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
-.work{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;text-align:left;padding:0;color:inherit}
-.work .ph{aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--con)}
-.work img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.work:hover img{transform:scale(1.04)}
-.work .n{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 9px;border-radius:999px}
-.work .tx{padding:16px 18px 20px}
-.work h3{font-size:17px;margin-bottom:6px}
-.work .meta{color:var(--mute);font-size:14px}
-.work .tag{color:var(--brick);font-weight:700}
-.sample{font-size:13px;color:var(--mute);margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.work{position:relative;border:0;padding:0;border-radius:24px;overflow:hidden;background:var(--dark);text-align:left;aspect-ratio:4/3.4;display:block;color:#fff}
+@media(min-width:900px){.grid .work:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}}
+.work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work:hover img{transform:scale(1.05)}
+.work .tx{position:absolute;inset:auto 0 0;padding:60px 22px 20px;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.work h3{font-size:18px;margin-bottom:4px}
+.work .meta{font-size:15px;opacity:.88}
+.work .n{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.55);font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px}
+.sample{font-size:14px;color:var(--mute);margin-top:18px}
 
 /* partners */
-.partners{background:var(--con)}
-.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
-.logo{background:var(--card);border:1px solid var(--line);border-radius:14px;height:110px;display:grid;place-items:center;padding:18px;text-decoration:none;text-align:center}
-.logo img{max-height:64px;max-width:100%;object-fit:contain}
-.logo span{font:600 15px Unbounded;color:var(--mute)}
+.partners{padding-bottom:clamp(48px,6vw,80px)}
+.mq{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-in{display:flex;gap:16px;width:max-content;animation:mq 30s linear infinite}
+.mq:hover .mq-in{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 8px))}}
+.logo{flex:none;width:220px;height:120px;background:var(--sand);border-radius:22px;display:grid;place-items:center;padding:22px;text-decoration:none;text-align:center}
+.logo img{max-height:68px;max-width:100%;object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .3s,opacity .3s}
+.logo:hover img{filter:none;opacity:1}
+.logo span{font:700 16px Unbounded,sans-serif;color:var(--mute)}
+.mq.static{mask:none}.mq.static .mq-in{animation:none;flex-wrap:wrap;width:auto}
+
+/* faq */
+.faq .wrap{max-width:900px}
+details{border-bottom:2px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;gap:20px;justify-content:space-between;align-items:center;padding:24px 0;font:700 clamp(17px,2vw,20px)/1.3 Unbounded,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--sand);font:500 26px/1 Manrope,sans-serif;transition:transform .3s,background .3s,color .3s}
+details[open] summary::after{transform:rotate(45deg);background:var(--brick);color:#fff}
+details p{margin:0 0 26px;color:var(--mute);max-width:62ch;font-size:17px}
 
 /* contacts */
-.contacts{background:var(--ink);color:var(--bg)}
-.contacts .lead{color:inherit;opacity:.75}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.phone{display:block;text-decoration:none;border:2px solid currentColor;border-radius:14px;padding:20px 22px}
-.phone small{display:block;opacity:.7;font-size:14px}
-.phone strong{font:800 clamp(20px,2.4vw,26px) Unbounded;letter-spacing:.01em}
-.phone:hover{background:var(--brick);border-color:var(--brick);color:#fff}
-.more{margin-top:28px;display:flex;gap:10px 28px;flex-wrap:wrap;opacity:.9}
-.more a{font-weight:700}
-footer{background:var(--ink);color:var(--bg);opacity:.96;border-top:1px solid rgba(127,127,127,.3);padding:22px 0;font-size:14px}
+.contacts{background:var(--brick);color:#fff;color-scheme:dark;position:relative;overflow:hidden}
+.contacts h2{font-size:clamp(40px,7vw,88px);font-weight:800}
+.contacts .lead{color:#fff;opacity:.9;margin-bottom:36px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;position:relative}
+.phone{display:flex;align-items:center;gap:18px;text-decoration:none;background:#fff;color:var(--dark);border-radius:24px;padding:22px 24px;transition:transform .2s}
+.phone:hover{transform:translateY(-3px)}
+.phone i{flex:none;width:54px;height:54px;border-radius:50%;background:var(--brick);color:#fff;display:grid;place-items:center}
+.phone i svg{width:24px;height:24px}
+.phone small{display:block;color:#6b635a;font-size:14px;font-weight:600}
+.phone strong{font:700 clamp(19px,2.3vw,24px) Unbounded,sans-serif}
+.more{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;position:relative}
+.more>*{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.6);font-weight:700;text-decoration:none}
+.more a:hover{background:#fff;color:var(--brick)}
+.more:empty{display:none}
+.big{position:absolute;right:-4vw;bottom:-6vw;width:min(46vw,520px);opacity:.14;pointer-events:none}
+footer{background:var(--dark);color:#bdb5aa;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+footer a{text-decoration:none;font-weight:700;color:#fff}
+
+/* mobile call bar */
+.fab{position:fixed;right:16px;bottom:16px;z-index:25;display:none;align-items:center;gap:10px;min-height:56px;padding:0 22px;border-radius:999px;background:var(--brick);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.fab svg{width:20px;height:20px}
+@media(max-width:700px){.fab.on{display:inline-flex}}
 
 /* lightbox */
-dialog{border:0;padding:0;background:rgba(10,9,8,.94);color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none}
+dialog{border:0;padding:0;background:rgba(10,9,8,.96);color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 .lb{display:flex;flex-direction:column;height:100%}
 .lb-top{display:flex;align-items:center;gap:12px;padding:12px 16px}
@@ -103,71 +183,136 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:8px}
-.slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
 .lb-nav{display:flex;justify-content:center;gap:14px;padding:12px 16px 18px;align-items:center}
 .lb-nav span{min-width:70px;text-align:center;opacity:.8}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.work img{transition:none}}
+
+/* scroll animations: content is always visible where unsupported */
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes intro{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero .txt>*{animation:intro .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .txt>*:nth-child(2){animation-delay:.08s}.hero .txt>*:nth-child(3){animation-delay:.16s}.hero .txt>*:nth-child(4){animation-delay:.24s}
+.vis{animation:intro 1s .2s cubic-bezier(.2,.7,.2,1) both}
+#roller{animation:roll 4s ease-in-out infinite alternate}
+@keyframes roll{from{transform:translateY(0)}to{transform:translateY(120px)}}
+@supports (animation-timeline:view()){
+  .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .mq{mask:none}.mq-in{flex-wrap:wrap;width:auto}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="#top" id="brand"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#fff"/><path d="M7 26V14l10-7 10 7v12h-6v-7h-8v7z" fill="#b23a1e"/></svg><span id="bname"></span></a>
-  <nav><a href="#works">Роботи</a><a href="#partners">Партнери</a><a href="#contacts" class="call">Контакти</a></nav>
+<header id="hdr"><div class="wrap">
+  <a class="brand" href="#top" id="brand"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#d2421f"/><path d="M8 27V15.5L18 8l10 7.5V27h-6.5v-7h-7v7z" fill="#fff"/></svg><span id="bname"></span></a>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav id="nav"><a href="#services">Послуги</a><a href="#steps">Як працюємо</a><a href="#works">Роботи</a><a href="#partners">Партнери</a><a href="#faq">Питання</a><a href="#contacts" class="call">Зателефонувати</a></nav>
 </div></header>
 
-<section class="hero" id="top"><div class="wrap">
-  <div>
-    <span class="city" id="city">Київ і область</span>
-    <h1 id="tagline"></h1>
-    <p id="about"></p>
-    <div class="chips" id="services"></div>
-    <div class="btns"><a class="btn solid" href="#works">Наші роботи</a><a class="btn" href="#contacts" id="heroCall">Зателефонувати</a></div>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="txt">
+      <span class="city" id="city"></span>
+      <h1 id="tagline"></h1>
+      <p id="about"></p>
+      <div class="btns"><a class="btn solid" href="#contacts" id="heroCall"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Зателефонувати</a><a class="btn" href="#works">Наші роботи</a></div>
+    </div>
+    <div class="vis" id="vis">
+      <svg viewBox="0 0 640 560" role="img" aria-label="Будинок у риштуванні: половина фасаду вже пофарбована">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2621"/><stop offset="1" stop-color="#161412"/></linearGradient>
+          <clipPath id="wall"><path d="M110 540V270L320 120l210 150v270z"/></clipPath>
+        </defs>
+        <circle cx="500" cy="120" r="70" fill="#d2421f" opacity=".9"/>
+        <circle cx="500" cy="120" r="110" fill="#d2421f" opacity=".12"/>
+        <path d="M0 470c90-30 170-40 260-30s200 20 380-20v140H0z" fill="#221f1b"/>
+        <g clip-path="url(#wall)">
+          <rect x="100" y="100" width="440" height="460" fill="#8a837a"/>
+          <g stroke="#7a736b" stroke-width="2"><path d="M110 320h420M110 380h420M110 440h420M110 500h420M180 270v270M260 270v270M380 270v270M460 270v270"/></g>
+          <rect x="100" y="100" width="220" height="460" fill="#f0d9b5"/>
+          <rect x="300" y="100" width="20" height="460" fill="#f0d9b5"/>
+          <path d="M320 100v460" stroke="#e4c798" stroke-width="10"/>
+          <path d="M110 520h420v20H110z" fill="#5a4a3c"/>
+          <path d="M110 520h210v20H110z" fill="#7a3a26"/>
+        </g>
+        <path d="M110 540V270L320 120l210 150v270" fill="none" stroke="#161412" stroke-width="4"/>
+        <path d="M82 286 320 116l238 170" fill="none" stroke="#d2421f" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#161412"><rect x="160" y="340" width="80" height="90" rx="6"/><rect x="400" y="340" width="80" height="90" rx="6"/><rect x="282" y="420" width="76" height="120" rx="6"/></g>
+        <g fill="#f6efe4" opacity=".95"><rect x="168" y="348" width="64" height="74" rx="3"/></g>
+        <g fill="#3a352f"><rect x="408" y="348" width="64" height="74" rx="3"/></g>
+        <g fill="#161412"><rect x="198" y="348" width="4" height="74"/><rect x="168" y="383" width="64" height="4"/><rect x="438" y="348" width="4" height="74"/><rect x="408" y="383" width="64" height="4"/></g>
+        <circle cx="320" cy="245" r="26" fill="#161412"/><circle cx="320" cy="245" r="16" fill="#f6efe4"/>
+        <g stroke="#e8e1d6" stroke-width="7" stroke-linecap="round">
+          <path d="M370 540V200M560 540V200"/>
+          <path d="M370 300h190M370 420h190M370 200h190"/>
+          <path d="M370 300l190 120M560 300 370 420" stroke-width="4" opacity=".6"/>
+        </g>
+        <g fill="#d2421f"><rect x="362" y="292" width="206" height="14" rx="3"/><rect x="362" y="412" width="206" height="14" rx="3"/></g>
+        <g id="roller">
+          <path d="M330 170v60h-40v70" fill="none" stroke="#e8e1d6" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="300" y="140" width="64" height="30" rx="12" fill="#f0d9b5" stroke="#161412" stroke-width="3"/>
+          <rect x="282" y="296" width="16" height="50" rx="6" fill="#d2421f"/>
+        </g>
+        <g transform="translate(450 260)">
+          <rect x="0" y="0" width="58" height="32" rx="6" fill="#f0d9b5" stroke="#161412" stroke-width="3"/>
+          <path d="M6 0c0-14 46-14 46 0" fill="none" stroke="#e8e1d6" stroke-width="4"/>
+        </g>
+        <path d="M0 540h640" stroke="#3a352f" stroke-width="3"/>
+      </svg>
+    </div>
   </div>
-  <svg class="art" viewBox="0 0 600 470" role="img" aria-label="Будинок з риштуванням">
-    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
-      <path d="M400 470 460 190M470 470 520 190M410 425h55M420 375h56M431 325h56M441 275h57M452 225h57"/>
-    </g>
-    <g transform="translate(470 110) rotate(20)">
-      <rect x="0" y="0" width="90" height="34" rx="10" fill="#fff"/>
-      <path d="M90 17h18v44H45v40" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
-      <rect x="37" y="100" width="16" height="46" rx="5" fill="#fff"/>
-    </g>
-    <path d="M330 268c0 40 20 60 20 110" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".5"/>
-    <g>
-      <path d="M60 470V250l150-110 150 110v220z" fill="#fff" opacity=".1"/>
-      <path d="M60 470V250l150-110 150 110v220" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M40 262 210 138l170 124" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-      <g fill="#fff"><rect x="100" y="300" width="56" height="56" rx="3"/><rect x="262" y="300" width="56" height="56" rx="3"/><rect x="185" y="380" width="50" height="90" rx="3"/><circle cx="210" cy="230" r="22"/></g>
-      <g fill="#b23a1e"><rect x="126" y="300" width="4" height="56"/><rect x="100" y="326" width="56" height="4"/><rect x="288" y="300" width="4" height="56"/><rect x="262" y="326" width="56" height="4"/><circle cx="210" cy="230" r="12"/></g>
-      <g stroke="#fff" stroke-width="2" opacity=".4"><path d="M60 290h300M60 330h300M60 370h300M60 410h300M60 450h300"/></g>
-    </g>
-    <path d="M0 469h600" stroke="#fff" stroke-width="3"/>
-  </svg>
+  <div class="stats" id="stats"></div>
+</section>
+
+<section class="svc" id="services"><div class="wrap">
+  <div class="head rv"><h2 id="t_services_title">Що ми робимо</h2><p class="lead" id="t_services_lead"></p></div>
+  <div class="sgrid" id="sgrid"></div>
 </div></section>
 
-<section id="works"><div class="wrap">
-  <h2>Наші роботи</h2>
-  <p class="lead">Натисніть на будинок, щоб побачити всі фото.</p>
+<section class="steps" id="steps"><div class="wrap">
+  <h2 class="rv" id="t_steps_title">Як ми працюємо</h2>
+  <div class="st" id="st"></div>
+</div></section>
+
+<section class="works" id="works"><div class="wrap">
+  <div class="head rv"><h2 id="t_works_title">Наші роботи</h2><p class="lead" id="t_works_lead">Натисніть на будинок, щоб побачити всі фото.</p></div>
   <div class="filters" id="filters" role="group" aria-label="Фільтр робіт"></div>
   <div class="grid" id="grid"></div>
-  <p class="sample" id="sampleNote" hidden>Поки що тут малюнки-заготовки: справжні фото з'являться, щойно їх додадуть.</p>
+  <p class="sample" id="sampleNote" hidden>Поки що тут малюнки-заготовки: справжні фото зʼявляться, щойно їх додадуть.</p>
+</div></section>
+
+<section class="why" id="why"><div class="wrap">
+  <h2 class="rv" id="t_why_title">Чому обирають нас</h2>
+  <div class="adv" id="adv"></div>
 </div></section>
 
 <section class="partners" id="partners"><div class="wrap">
-  <h2>З ким ми співпрацюємо</h2>
-  <p class="lead">Магазини і фірми, з якими ми працюємо.</p>
-  <div class="logos" id="logos"></div>
+  <div class="head rv"><h2 id="t_partners_title">З ким ми співпрацюємо</h2><p class="lead" id="t_partners_lead">Магазини і фірми, з якими ми працюємо.</p></div>
+  <div class="mq rv" id="mq"><div class="mq-in" id="logos"></div></div>
 </div></section>
 
-<section class="contacts" id="contacts"><div class="wrap">
-  <h2>Телефонуйте</h2>
-  <p class="lead">Дзвоніть, приїдемо, подивимось і скажемо ціну.</p>
-  <div class="cgrid" id="phones"></div>
-  <div class="more" id="more"></div>
+<section class="faq" id="faq"><div class="wrap">
+  <h2 class="rv" id="t_faq_title" style="margin-bottom:24px">Часті питання</h2>
+  <div id="qa"></div>
 </div></section>
-<footer><div class="wrap" id="foot"></div></footer>
 
-<dialog id="lb" aria-label="Фото об'єкта"><div class="lb">
+<section class="contacts" id="contacts">
+  <svg class="big" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 34V14L18 2l16 12v20h-10v-11h-12v11z" fill="#fff"/></svg>
+  <div class="wrap">
+    <h2 class="rv" id="t_contacts_title">Телефонуйте</h2>
+    <p class="lead rv" id="t_contacts_lead">Дзвоніть, приїдемо, подивимось і скажемо ціну.</p>
+    <div class="cgrid" id="phones"></div>
+    <div class="more" id="more"></div>
+  </div>
+</section>
+<footer><div class="wrap"><span id="foot"></span><a href="#top">Нагору ↑</a></div></footer>
+
+<a class="fab" id="fab" href="#contacts"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Подзвонити</a>
+
+<dialog id="lb" aria-label="Фото обʼєкта"><div class="lb">
   <div class="lb-top"><h3 id="lbTitle"></h3><button id="lbClose" aria-label="Закрити">✕</button></div>
   <div class="track" id="track"></div>
   <div class="lb-nav"><button id="prev" aria-label="Попереднє фото">‹</button><span id="count"></span><button id="next" aria-label="Наступне фото">›</button></div>
@@ -177,51 +322,84 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeUrl=u=>{u=String(u||'').trim();return /^(https:\/\/|images\/|\.\/images\/|\/_blob\/)/.test(u)&&!/["'<>\s]/.test(u)?u:''};
+const safeUrl=u=>{u=String(u||'').trim();return /^(https:\/\/|images\/|\.\/images\/|\/images\/|\/_blob\/|data:image\/)/.test(u)&&!/["'<>\s]/.test(u)?u.replace(/^\/images\//,'images/'):''};
 const tel=n=>String(n).replace(/[^\d+]/g,'');
+const PH='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
 
-// Placeholder illustration for works without photos
-const pal=[['#d9e4ef','#e8c27a','#6b5e52'],['#f1e4d3','#9fb8a0','#8a7a6a'],['#e2e8de','#d98c6a','#5b6b55'],['#ece3f0','#c9d6e8','#6d6272'],['#f6e6d8','#f0e2c4','#7c6c5d'],['#dfe9f2','#b7a0c9','#6b5e52']];
-function ph(w,i,k){
-  const [sky,main,gr]=pal[(i+k)%pal.length],c=w.category||'';
-  let b;
-  if(/Комерц/.test(c))b=`<rect x="60" y="130" width="280" height="130" fill="${main}"/><rect x="60" y="120" width="280" height="14" fill="${gr}"/>${[0,1,2,3].map(j=>`<rect x="${80+j*64}" y="170" width="44" height="60" fill="${sky}" opacity=".9"/>`).join('')}`;
-  else if(/Ремонт/.test(c))b=`<rect x="70" y="60" width="260" height="200" fill="${sky}" stroke="${gr}" stroke-width="4"/><rect x="70" y="200" width="260" height="60" fill="${main}" opacity=".85"/><rect x="200" y="90" width="90" height="70" fill="#fff" stroke="${gr}" stroke-width="4"/><rect x="100" y="150" width="70" height="50" fill="${gr}"/>`;
-  else if(/Покрів/.test(c))b=`<path d="M60 260V170l140-90 140 90v90z" fill="${gr}" opacity=".35"/><path d="M40 180 200 70l160 110" fill="none" stroke="${main}" stroke-width="22" stroke-linejoin="round"/>${[0,1,2].map(j=>`<path d="M${90+j*45} ${150-j*30}l160 0" stroke="#fff" stroke-width="3" opacity=".6"/>`).join('')}`;
-  else b=`<path d="M80 260V160l120-80 120 80v100z" fill="${main}"/><path d="M60 170 200 70l140 100" fill="none" stroke="${gr}" stroke-width="12" stroke-linejoin="round"/><rect x="112" y="180" width="40" height="40" fill="${sky}"/><rect x="248" y="180" width="40" height="40" fill="${sky}"/><rect x="180" y="200" width="40" height="60" fill="${gr}"/>`;
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="${sky}"/><circle cx="330" cy="60" r="${22+k*6}" fill="#fff" opacity=".7"/>${b}<rect y="260" width="400" height="40" fill="${gr}"/></svg>`;
+// Service icons (chosen in the editor by name)
+const I={
+  trowel:'<path d="M3 21l6-6"/><path d="M9 15l2-2"/><path d="M11 13 20 4l-1 9-8 0z"/>',
+  roller:'<rect x="3" y="3" width="15" height="6" rx="2"/><path d="M18 6h2v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>',
+  layers:'<path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/><path d="m2 18 10 5 10-5" opacity=".5"/>',
+  texture:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h.01M12 7h.01M17 9h.01M8 13h.01M13 12h.01M16 15h.01M7 17h.01M12 17h.01"/>',
+  room:'<path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-6h10v6"/><path d="M7 15v-2h10v2"/>',
+  window:'<rect x="4" y="3" width="16" height="16" rx="1"/><path d="M12 3v16M4 11h16M2 21h20"/>',
+  house:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  brush:'<path d="M14 3 21 10l-6 6-7-7z"/><path d="M8 9 4 13c-1 1-1 3 0 4l3 3c1 1 3 1 4 0l4-4"/>',
+  ruler:'<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/>',
+  tile:'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>'
+};
+const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]||I.house}</svg>`;
+
+// Placeholder pictures for works without photos
+const pal=[['#d9e4ef','#f0d9b5','#6b5e52'],['#f1e4d3','#9fb8a0','#8a7a6a'],['#e2e8de','#d98c6a','#5b6b55'],['#ece3f0','#c9d6e8','#6d6272'],['#f6e6d8','#e8c27a','#7c6c5d'],['#dfe9f2','#d2421f','#4a4038']];
+function ph(i,k){
+  const [sky,main,gr]=pal[(i+k)%pal.length];
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340"><rect width="400" height="340" fill="${sky}"/><circle cx="320" cy="70" r="${24+k*6}" fill="#fff" opacity=".7"/><path d="M80 290V170l120-85 120 85v120z" fill="${main}"/><path d="M58 182 200 80l142 102" fill="none" stroke="${gr}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><rect x="112" y="195" width="42" height="42" fill="${sky}"/><rect x="246" y="195" width="42" height="42" fill="${sky}"/><rect x="180" y="220" width="40" height="70" fill="${gr}"/><rect y="290" width="400" height="50" fill="${gr}"/></svg>`;
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
-const photos=(w,i)=>{const p=(w.photos||[]).map(x=>safeUrl(typeof x==='string'?x:x?.image)).filter(Boolean);return p.length?p:[ph(w,i,0),ph(w,i,1),ph(w,i,2)]};
+const photos=(w,i)=>{const p=(w.photos||[]).map(x=>safeUrl(typeof x==='string'?x:x?.image)).filter(Boolean);return p.length?p:[ph(i,0),ph(i,1),ph(i,2)]};
+const txt=(id,v)=>{if(v)$(id).textContent=v};
+const list=a=>Array.isArray(a)?a.filter(Boolean):[];
 
 let D,filter='Усі';
 function render(){
-  const c=D.company||{},k=D.contacts||{};
-  document.title=(c.name||'Будівельна компанія')+(c.tagline?' — '+c.tagline:'');
+  const c=D.company||{},k=D.contacts||{},t=D.texts||{};
+  document.title=(c.name||'Майстри')+(c.tagline?' — '+c.tagline:'');
   $('bname').textContent=c.name||'';
   const lg=safeUrl(c.logo);
-  if(lg){$('brand').innerHTML=`<img src="${esc(lg)}" alt="${esc(c.name)}">`}
+  if(lg)$('brand').innerHTML=`<img src="${esc(lg)}" alt="${esc(c.name)}">`;
   $('tagline').textContent=c.tagline||'';
   $('about').textContent=c.about||'';
-  $('city').textContent=c.city||'';$('city').hidden=!c.city;
-  const p0=(k.phones||[])[0];if(p0)$('heroCall').href='tel:'+tel(p0.number);
+  $('city').textContent=(c.city||'').trim();$('city').hidden=!c.city;
+  const hero=safeUrl(c.hero);
+  if(hero)$('vis').innerHTML=`<img src="${esc(hero)}" alt="${esc(c.name)}">`;
+  const p0=list(k.phones)[0];
+  if(p0){$('heroCall').href='tel:'+tel(p0.number);$('fab').href='tel:'+tel(p0.number)}
+  for(const key of Object.keys(t))if($('t_'+key))txt('t_'+key,t[key]);
 
-  $('services').innerHTML=(D.services||[]).map(s=>`<span>${esc(s.title)}</span>`).join('');
+  $('stats').innerHTML=list(D.stats).map(s=>`<div class="rv"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('');
 
-  const works=D.works||[],cats=['Усі',...new Set(works.map(w=>w.category).filter(Boolean))];
+  $('sgrid').innerHTML=list(D.services).map(s=>`<article class="s rv"><div class="ic">${icon(s.icon)}</div><h3>${esc(s.title)}</h3>${s.text?`<p>${esc(s.text)}</p>`:''}${list(s.items).length?`<ul>${list(s.items).map(x=>`<li>${esc(typeof x==='string'?x:x?.item??'')}</li>`).join('')}</ul>`:''}</article>`).join('');
+  $('services').hidden=!list(D.services).length;
+
+  $('st').innerHTML=list(D.steps).map(s=>`<div class="rv"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
+  $('steps').hidden=!list(D.steps).length;
+
+  $('adv').innerHTML=list(D.advantages).map(s=>`<div class="rv"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
+  $('why').hidden=!list(D.advantages).length;
+
+  $('qa').innerHTML=list(D.faq).map(s=>`<details class="rv"><summary>${esc(s.q)}</summary><p>${esc(s.a)}</p></details>`).join('');
+  $('faq').hidden=!list(D.faq).length;
+
+  const works=list(D.works),cats=['Усі',...new Set(works.map(w=>w.category).filter(Boolean))];
   $('filters').innerHTML=cats.length>2?cats.map(x=>`<button aria-pressed="${x===filter}" data-c="${esc(x)}">${esc(x)}</button>`).join(''):'';
   $('grid').innerHTML=works.map((w,i)=>{
     if(filter!=='Усі'&&w.category!==filter)return'';
-    const p=photos(w,i);
-    return `<button class="work" data-i="${i}"><div class="ph"><img loading="lazy" src="${esc(p[0])}" alt="${esc(w.title)}"><span class="n">${p.length} фото</span></div><div class="tx"><h3>${esc(w.title)}</h3><div class="meta"><span class="tag">${esc(w.category)}</span>${w.place?' · '+esc(w.place):''}${w.year?' · '+esc(w.year):''}</div>${w.text?`<div class="meta">${esc(w.text)}</div>`:''}</div></button>`}).join('');
+    const p=photos(w,i),meta=[w.category,w.place,w.year].filter(Boolean).map(esc).join(' · ');
+    return `<button class="work rv" data-i="${i}"><img loading="lazy" src="${esc(p[0])}" alt="${esc(w.title)}"><span class="n">${p.length} фото</span><span class="tx"><h3>${esc(w.title)}</h3>${meta?`<div class="meta">${meta}</div>`:''}${w.text?`<div class="meta">${esc(w.text)}</div>`:''}</span></button>`}).join('');
   $('sampleNote').hidden=!works.some(w=>!(w.photos||[]).length);
 
-  $('logos').innerHTML=(D.partners||[]).map(p=>{
+  const parts=list(D.partners),one=parts.map(p=>{
     const l=safeUrl(p.logo),href=/^https:\/\//.test(p.link||'')?p.link:'';
     const inner=l?`<img loading="lazy" src="${esc(l)}" alt="${esc(p.name)}">`:`<span>${esc(p.name)}</span>`;
     return href?`<a class="logo" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(p.name)}">${inner}</a>`:`<div class="logo" title="${esc(p.name)}">${inner}</div>`}).join('');
+  const moving=parts.length>=4;
+  $('mq').classList.toggle('static',!moving);
+  $('logos').innerHTML=moving?one+one.replace(/class="logo"/g,'class="logo" aria-hidden="true" tabindex="-1"'):one;
+  $('partners').hidden=!parts.length;
 
-  $('phones').innerHTML=(k.phones||[]).map(p=>`<a class="phone" href="tel:${esc(tel(p.number))}"><small>${esc(p.label)}</small><strong>${esc(p.number)}</strong></a>`).join('');
+  $('phones').innerHTML=list(k.phones).map(p=>`<a class="phone rv" href="tel:${esc(tel(p.number))}"><i>${PH}</i><span><small>${esc(p.label)}</small><strong>${esc(p.number)}</strong></span></a>`).join('');
   const m=[];
   if(k.address)m.push(`<span>${esc(k.address)}</span>`);
   if(k.email)m.push(`<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>`);
@@ -229,6 +407,13 @@ function render(){
   $('more').innerHTML=m.join('');
   $('foot').textContent='© '+new Date().getFullYear()+' '+(c.name||'');
 }
+
+// Header and mobile menu
+const hdr=$('hdr'),nav=$('nav'),fab=$('fab');
+const onScroll=()=>{hdr.classList.toggle('on',scrollY>20);fab.classList.toggle('on',scrollY>window.innerHeight*.6)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('burger').onclick=()=>{const o=nav.classList.toggle('open');$('burger').setAttribute('aria-expanded',o);if(o)hdr.classList.add('on');else onScroll()};
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');$('burger').setAttribute('aria-expanded','false')}});
 
 // Lightbox
 const lb=$('lb');let cur=0,tot=0;
@@ -247,7 +432,9 @@ lb.addEventListener('click',e=>{if(e.target.classList.contains('slide'))lb.close
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.work');if(b)open(+b.dataset.i)});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filter=b.dataset.c;render()}});
 
-fetch('content.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{$('about').textContent='Не вдалося завантажити вміст сайту. Оновіть сторінку.'});
+const boot=d=>{D=d;render()};
+if(window.SITE_DATA)boot(window.SITE_DATA);
+else fetch('content.json',{cache:'no-cache'}).then(r=>r.json()).then(boot).catch(()=>{$('about').textContent='Не вдалося завантажити вміст сайту. Оновіть сторінку.'});
 }
 </script>
 </body>
