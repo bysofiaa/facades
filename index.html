@@ -132,15 +132,14 @@ nav .call:hover{background:var(--brickD)}
 
 /* partners */
 .partners{padding-bottom:clamp(48px,6vw,80px)}
-.mq{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.mq-in{display:flex;gap:16px;width:max-content;animation:mq 30s linear infinite}
-.mq:hover .mq-in{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(calc(-50% - 8px))}}
-.logo{flex:none;width:220px;height:120px;background:var(--sand);border-radius:22px;display:grid;place-items:center;padding:22px;text-decoration:none;text-align:center}
-.logo img{max-height:68px;max-width:100%;object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .3s,opacity .3s}
-.logo:hover img{filter:none;opacity:1}
-.logo span{font:700 16px Unbounded,sans-serif;color:var(--mute)}
-.mq.static{mask:none}.mq.static .mq-in{animation:none;flex-wrap:wrap;width:auto}
+.plist{display:grid;gap:16px}
+.partner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--sand);border-radius:28px;padding:clamp(28px,4vw,52px)}
+.plogo{width:clamp(140px,16vw,200px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;color:var(--brick);display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
+.plogo img{width:100%;height:100%;object-fit:contain}
+.plogo svg{width:42%;height:42%}
+.partner h3{font-size:clamp(22px,2.6vw,32px);line-height:1.15;overflow-wrap:anywhere}
+.partner p{margin:12px 0 0;color:var(--mute);font-size:18px;max-width:58ch;white-space:pre-line}
+.partner .btn{margin-top:24px}
 
 /* faq */
 .faq .wrap{max-width:900px}
@@ -178,6 +177,10 @@ footer a{text-decoration:none;font-weight:700;color:#fff}
   h2{font-size:28px;margin-bottom:8px}
   .head{margin-bottom:22px}
   .lead{font-size:16px}
+  .partner{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:18px;padding:26px 20px;border-radius:22px}
+  .plogo{width:128px}
+  .partner p{font-size:16px;margin-top:8px}
+  .partner .btn{margin-top:18px}
   .hero>.wrap{padding-top:92px;padding-bottom:24px;gap:8px}
   .hero h1{font-size:34px;margin-bottom:14px}
   .hero p{font-size:16px;margin-bottom:22px}
@@ -219,10 +222,6 @@ footer a{text-decoration:none;font-weight:700;color:#fff}
   .work .n{top:8px;right:8px;font-size:12px;padding:3px 8px}
   .work .tx{padding:36px 12px 12px}
   .work h3{font-size:14px}.work .meta{font-size:13px;line-height:1.35}
-  .mq{mask:none}.mq-in{animation:none;width:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .mq-in [aria-hidden=true]{display:none}
-  .logo{width:auto;height:84px;border-radius:16px;padding:14px}
-  .logo span{font-size:14px}
   summary{padding:16px 0;font-size:16px}
   summary::after{width:34px;height:34px;font-size:22px}
   details p{font-size:15px;margin-bottom:18px}
@@ -269,7 +268,6 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .mq{mask:none}.mq-in{flex-wrap:wrap;width:auto}
 }
 </style>
 </head>
@@ -277,7 +275,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <header id="hdr"><div class="wrap">
   <a class="brand" href="#top" id="brand"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#d2421f"/><path d="M8 27V15.5L18 8l10 7.5V27h-6.5v-7h-7v7z" fill="#fff"/></svg><span id="bname"></span></a>
   <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <nav id="nav"><a href="#services">Послуги</a><a href="#steps">Як працюємо</a><a href="#works">Роботи</a><a href="#partners">Партнери</a><a href="#faq">Питання</a><a href="#contacts" class="call">Зателефонувати</a></nav>
+  <nav id="nav"><a href="#services">Послуги</a><a href="#steps">Як працюємо</a><a href="#works">Роботи</a><a href="#partners" id="navPartners">Партнер</a><a href="#faq">Питання</a><a href="#contacts" class="call">Зателефонувати</a></nav>
 </div></header>
 
 <section class="hero" id="top">
@@ -358,8 +356,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 </div></section>
 
 <section class="partners" id="partners"><div class="wrap">
-  <div class="head rv"><h2 id="t_partners_title">З ким ми співпрацюємо</h2><p class="lead" id="t_partners_lead">Магазини і фірми, з якими ми працюємо.</p></div>
-  <div class="mq rv" id="mq"><div class="mq-in" id="logos"></div></div>
+  <div class="head rv"><h2 id="t_partners_title">Наш партнер</h2><p class="lead" id="t_partners_lead">Магазин матеріалів, з яким ми працюємо.</p></div>
+  <div class="plist" id="plist"></div>
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap">
@@ -458,13 +456,12 @@ function render(){
     return `<button class="work rv" data-i="${i}"><img loading="lazy" src="${esc(p[0])}" alt="${esc(w.title)}"><span class="n">${p.length} фото</span><span class="tx"><h3>${esc(w.title)}</h3>${meta?`<div class="meta">${meta}</div>`:''}${w.text?`<div class="meta">${esc(w.text)}</div>`:''}</span></button>`}).join('');
   $('sampleNote').hidden=!works.some(w=>!(w.photos||[]).length);
 
-  const parts=list(D.partners),one=parts.map(p=>{
-    const l=safeUrl(p.logo),href=/^https:\/\//.test(p.link||'')?p.link:'';
-    const inner=l?`<img loading="lazy" src="${esc(l)}" alt="${esc(p.name)}">`:`<span>${esc(p.name)}</span>`;
-    return href?`<a class="logo" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(p.name)}">${inner}</a>`:`<div class="logo" title="${esc(p.name)}">${inner}</div>`}).join('');
-  const moving=parts.length>=4;
-  $('mq').classList.toggle('static',!moving);
-  $('logos').innerHTML=moving?one+one.replace(/class="logo"/g,'class="logo" aria-hidden="true" tabindex="-1"'):one;
+  // Partner: round logo, name, text about them, button to their site
+  const parts=list(D.partners);
+  $('plist').innerHTML=parts.map(p=>{
+    const l=safeUrl(p.logo),u=(p.link||'').trim(),href=/^https?:\/\//i.test(u)?u:/^[^\s:\/]+\.[^\s:]+$/.test(u)?'https://'+u:'';
+    return `<article class="partner rv"><div class="plogo">${l?`<img loading="lazy" src="${esc(l)}" alt="Логотип ${esc(p.name)}">`:icon('house')}</div><div><h3>${esc(p.name)}</h3>${p.text?`<p>${esc(p.text)}</p>`:''}${href?`<a class="btn solid" href="${esc(href)}" target="_blank" rel="noopener">Перейти на сайт</a>`:''}</div></article>`}).join('');
+  $('navPartners').textContent=parts.length>1?'Партнери':'Партнер';
   $('partners').hidden=!parts.length;
 
   $('phones').innerHTML=list(k.phones).map(p=>`<a class="phone rv" href="tel:${esc(tel(p.number))}"><i>${PH}</i><span><small>${esc(p.label)}</small><strong>${esc(p.number)}</strong></span></a>`).join('');

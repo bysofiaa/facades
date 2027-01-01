@@ -113,10 +113,11 @@ content:
           - { name: text, label: Короткий опис, type: string }
           - { name: photos, label: Фото, type: image, list: true }
       - name: partners
-        label: Партнери
+        label: Партнер
         type: object
         list: true
         fields:
           - { name: name, label: Назва партнера, type: string }
-          - { name: logo, label: Логотип, type: image }
+          - { name: logo, label: Логотип (буде в кружечку, краще квадратний), type: image }
+          - { name: text, label: Про партнера (2-3 речення), type: text }
           - { name: link, label: Сайт партнера (https://…), type: string }
