@@ -159,11 +159,20 @@
   "works": [
     {
       "title": "Будинок...",
-      "text": "Фасад: штукатурка і фарбування"
+      "text": "Фасад: штукатурка і фарбування",
+      "photos": [
+        "images/tempImagehUKzuC.jpg",
+        "images/tempImagecxWSsy.jpg",
+        "images/tempImageIeUWvX.jpg"
+      ]
     },
     {
       "title": "Будинок...",
-      "text": "Утеплення і декоративна штукатурка"
+      "text": "Утеплення і декоративна штукатурка",
+      "photos": [
+        "images/tempImagexhwIwN.jpg",
+        "images/tempImageRrK5uC.jpg"
+      ]
     },
     {
       "title": "Будинок...",
