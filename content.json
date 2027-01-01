@@ -184,15 +184,28 @@
     },
     {
       "title": "Будинок...",
-      "text": "Штукатурка всередині"
+      "text": "Штукатурка всередині",
+      "photos": [
+        "images/tempImageNn8bx9.jpg",
+        "images/tempImageZCrOg4.jpg"
+      ]
     },
     {
       "title": "Будинок",
-      "text": "Фасад під ключ"
+      "text": "Фасад під ключ",
+      "photos": [
+        "images/tempImagey29rTg.jpg",
+        "images/tempImagezFmi6K.jpg",
+        "images/tempImagexpyTgr.jpg"
+      ]
     },
     {
       "title": "Будинок.....",
-      "text": "Фарбування і цоколь"
+      "text": "Фарбування і цоколь",
+      "photos": [
+        "images/tempImageZrdFR9.jpg",
+        "images/tempImageU9FR3l.jpg"
+      ]
     }
   ],
   "partners": [
