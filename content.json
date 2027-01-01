@@ -168,15 +168,19 @@
     },
     {
       "title": "Будинок...",
+      "text": "Пофарбували фасад",
+      "photos": [
+        "images/tempImagegtlZGe.jpg",
+        "images/tempImageW9utKr.jpg"
+      ]
+    },
+    {
+      "title": "Будинок...",
       "text": "Утеплення і декоративна штукатурка",
       "photos": [
         "images/tempImagexhwIwN.jpg",
         "images/tempImageRrK5uC.jpg"
       ]
-    },
-    {
-      "title": "Будинок...",
-      "text": "Пофарбували фасад"
     },
     {
       "title": "Будинок...",
